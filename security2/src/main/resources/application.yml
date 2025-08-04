@@ -11,7 +11,7 @@ spring:
         registration:
           keycloak:
             client-id: ${CLIENT_ID:finstuff-client}
-            client-secret: ${CLIENT_SECRET:XczD2Tr18efVSYXYklOvp5tjncpka13x}
+            client-secret: ${CLIENT_SECRET:v13CHhqUPqg1fu1jJSE9oS7BFPOiMBul}
             authorization-grant-type: authorization_code
             scope: openid,profile,email
             redirect-uri: "{baseUrl}/login/oauth2/code/keycloak"

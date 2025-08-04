@@ -37,8 +37,9 @@ public class AccountController {
             }
     )
     @GetMapping("/list")
-    public Mono<ResponseEntity<List<AccountDTO>>> getAccounts(@RequestHeader("Authorization") String token) {
-        return accountService.getAccounts(token.substring(7))
+    public Mono<ResponseEntity<List<AccountDTO>>> getAccounts(@RequestHeader("Authorization") String authHeader) {
+        String token = authHeader.substring(7);
+        return accountService.getAccounts(token)
                 .map(accounts ->
                         accounts.accountList().isEmpty() ?
                                 ResponseEntity.noContent().build() : ResponseEntity.ok(accounts.accountList()));

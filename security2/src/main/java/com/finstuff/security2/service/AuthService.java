@@ -1,7 +1,7 @@
 package com.finstuff.security2.service;
 
 import com.finstuff.security2.dto.TokenResponseDTO;
-import lombok.NonNull;
+import jakarta.annotation.PostConstruct;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.MediaType;
@@ -11,16 +11,32 @@ import org.springframework.util.MultiValueMap;
 import org.springframework.web.reactive.function.client.WebClient;
 import reactor.core.publisher.Mono;
 
-
+/**<hr>
+ * <h1>Authorization service</h1>
+ * <u>Used for:</u>
+ * <ul>
+ *     <li>getting JWT token</li>
+ *     <li>logging in</li>
+ * </ul>
+ */
 @Service
 @RequiredArgsConstructor
 public class AuthService {
 
+    /**<hr>
+     *
+     */
     @Value("${url.keycloak}")
-    @NonNull
     private String keycloakURL;
 
-    private final WebClient webClient = WebClient.create(keycloakURL);
+    private WebClient webClient;
+
+    @PostConstruct
+    public void init(){
+        this.webClient = WebClient.builder()
+                .baseUrl(keycloakURL)
+                .build();
+    }
     @Value("${spring.security.oauth2.client.registration.keycloak.client-id}")
     private String clientId;
     @Value("${spring.security.oauth2.client.registration.keycloak.client-secret}")

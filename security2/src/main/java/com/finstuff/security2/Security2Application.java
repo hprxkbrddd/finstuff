@@ -13,6 +13,7 @@ public class Security2Application {
 	@Autowired
 	private RabbitAdmin rabbitAdmin;
 
+	// Initial queues
 	@Autowired
 	private Queue secRepAcNewQueue;
 	@Autowired
@@ -28,19 +29,48 @@ public class Security2Application {
 	@Autowired
 	private Queue secRepTrDelQueue;
 
+	// Response queues
+	@Autowired
+	private Queue repSecAcNewQueue;
+	@Autowired
+	private Queue repSecAcTitleUpdQueue;
+	@Autowired
+	private Queue repSecAcDelQueue;
+	@Autowired
+	private Queue repSecTrNewQueue;
+	@Autowired
+	private Queue repSecTrTitleUpdQueue;
+	@Autowired
+	private Queue repSecTrAmntUpdQueue;
+	@Autowired
+	private Queue repSecTrDelQueue;
+
 	@PostConstruct
-	public void declareQueue(){
+	public void declareQueues() {
+		// Declare account initial queues
 		rabbitAdmin.declareQueue(secRepAcNewQueue);
-        rabbitAdmin.declareQueue(secRepAcTitleUpdQueue);
-        rabbitAdmin.declareQueue(secRepAcDelQueue);
+		rabbitAdmin.declareQueue(secRepAcTitleUpdQueue);
+		rabbitAdmin.declareQueue(secRepAcDelQueue);
+
+		// Declare transaction initial queues
 		rabbitAdmin.declareQueue(secRepTrNewQueue);
 		rabbitAdmin.declareQueue(secRepTrTitleUpdQueue);
 		rabbitAdmin.declareQueue(secRepTrAmntUpdQueue);
 		rabbitAdmin.declareQueue(secRepTrDelQueue);
+
+		// Declare account response queues
+		rabbitAdmin.declareQueue(repSecAcNewQueue);
+		rabbitAdmin.declareQueue(repSecAcTitleUpdQueue);
+		rabbitAdmin.declareQueue(repSecAcDelQueue);
+
+		// Declare transaction response queues
+		rabbitAdmin.declareQueue(repSecTrNewQueue);
+		rabbitAdmin.declareQueue(repSecTrTitleUpdQueue);
+		rabbitAdmin.declareQueue(repSecTrAmntUpdQueue);
+		rabbitAdmin.declareQueue(repSecTrDelQueue);
 	}
 
 	public static void main(String[] args) {
 		SpringApplication.run(Security2Application.class, args);
 	}
-
 }
